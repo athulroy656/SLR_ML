@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Required meta tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Tp12HkzZ1gUNB9I57kHx2RjnI9e+Kn4NNZASCp/h5U0b36t6LlgM96g5W8mS6XgE" crossorigin="anonymous">
+  <title>Sales Revenue Prediction</title>
+  <meta charset="UTF-8">
+  <title>Sales Revenue Prediction</title>
+</head>
+<body class="gradient-bg" style="display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0;">
+
+  <div class="glass-card">  <div class="card-body">
+    <h1 class="mb-3 fw-bold"><i class="bi bi-graph-up-arrow me-2"></i>Sales Revenue Predictor</h1>
+      <p class="text-muted small mb-4">Estimate expected sales revenue by entering your planned advertising spend (USD). The prediction is powered by a simple linear-regression model trained on historical data.</p>
+    
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <label for="id_advertising_spend" class="form-label fw-semibold">Advertising Spend ($):</label>
+      {{ form.advertising_spend }}
+
+      <button type="submit" class="btn-gradient">
+        Predict
+      </button>
+    </form>
+
+    {% if prediction is not None %}
+      <div class="alert alert-success mt-4 text-center" role="alert" id="resultBox" style="font-size:1.25rem;">
+         Predicted Sales Revenue: <strong>${{ prediction }}</strong>
+      </div>
+    {% endif %}
+
+    {% if form.errors %}
+      <div class="alert alert-danger mt-4" role="alert">
+         Please correct the highlighted field.
+      </div>
+    {% endif %}
+  </div>
+</div>  <!-- closes .card -->
+
+<!-- Custom styles -->
+  <style>
+    body, h1, label, button, input {
+      font-family: 'Poppins', sans-serif;
+    }
+    .gradient-bg {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      margin: 0;
+    }
+    .glass-card {
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 20px;
+      max-width: 420px;
+      width: 90%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .glass-card .card-body { padding: 2rem 2rem 2.5rem; }
+
+    .btn-gradient {
+      display: inline-block;
+      background-image: linear-gradient(45deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+      color: #fff;
+      border: none;
+      width: 100%;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: opacity 0.2s ease-in-out;
+    }
+    .btn-gradient:hover { opacity: 0.9; }
+  </style>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-23dXNqNBFthLjT4tHJuPqBbnLhLSDXq+tpE/UrwVQ/tNiZ1uOYqlFQTBcX1rhPp7" crossorigin="anonymous"></script>
+<script>
+    // Animate number count
+    document.addEventListener("DOMContentLoaded",()=>{
+      const box=document.getElementById("resultBox");
+      if(box){
+        const text=box.innerText.match(/\$(\d+(?:\.\d+)?)/);
+        if(text){
+          const val=parseFloat(text[1]);
+          let current=0;
+          const step=val/60;
+          const interval=setInterval(()=>{
+            current+=step;
+            if(current>=val){current=val;clearInterval(interval);}
+            box.querySelector('strong').innerText=`$${current.toFixed(2)}`;
+          },15);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
